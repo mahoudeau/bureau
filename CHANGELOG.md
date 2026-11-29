@@ -6,6 +6,9 @@ Self-hosters: read [UPGRADING.md](UPGRADING.md) before moving between versions.
 
 ## [Unreleased]
 
+### Docs
+- **Secrets go in `hub/.env`, not the host's environment settings.** The README, `llms-install.md`, `hub/.env.example` and `hub/start.sh` used to send secrets to the host's environment. Some hosts write those settings into their logs every time the site starts (alwaysdata does), so any secret set there can end up in a log. Secrets now go in `hub/.env` with mode 600; the host's settings keep the rest.
+
 ## [0.5.8] - 2026-11-15
 
 ### Added

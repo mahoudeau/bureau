@@ -5,7 +5,10 @@
 # The hub itself loads ./.env and maps a host-injected IP to its listen
 # address (lib/env.js), so this only moves into the hub folder and starts it.
 # `node server.js` does the same on any OS.
-# Secrets (BUREAU_BOSS_TOKEN, BUREAU_TOKEN, BUREAU_OIDC_CLIENT_SECRET) belong in the
-# host's environment configuration, never in the repo.
+# Secrets (BUREAU_BOSS_TOKEN, BUREAU_TOKEN, BUREAU_OIDC_CLIENT_SECRET, the backup
+# password) belong in hub/.env with mode 600, never in the repo. Keep them out of
+# the host's environment settings too: some hosts write those into their logs
+# every time the site starts (alwaysdata does). The host's settings are fine for
+# the rest, like BUREAU_PUBLIC_URL.
 cd "$(dirname "$0")" || exit 1
 exec node server.js
