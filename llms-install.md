@@ -52,6 +52,8 @@ On a server that other people reach, set `BUREAU_PUBLIC_URL` to its https addres
 
 The hub loads `hub/.env` itself, from whatever folder it is started in, and only for variables the calling shell or host left unset: a variable already set in the environment wins. The listen address comes from `IP`, then `HOST`, then `127.0.0.1`.
 
+On a server, put secrets (`BUREAU_BOSS_TOKEN`, `BUREAU_TOKEN`, `BUREAU_OIDC_CLIENT_SECRET`, `BUREAU_NEXTCLOUD_PASSWORD`, poke tokens) in `hub/.env` and `chmod 600` it. Don't put them in the host's environment settings: some hosts write those into their logs every time the site starts, alwaysdata among them. Values that aren't secret, like `BUREAU_PUBLIC_URL`, can go there.
+
 ## 4. Start
 
 ```
